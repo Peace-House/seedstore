@@ -24,7 +24,6 @@ import {
   detectPlatform,
   getDeviceId,
   getDeviceName,
-  getDeviceLocation,
 } from '@/utils/platform'
 import {
   Card,
@@ -155,8 +154,10 @@ const Auth = () => {
     try {
       if (isLogin) {
         // Get device info for session tracking
+        // No location here: the server works it out from the request.
+        // Looking it up in the browser first meant every sign-in waited
+        // on a third-party service before the request was even sent.
         const deviceName = getDeviceName()
-        const location = await getDeviceLocation()
 
         await login({
           phcode,
@@ -164,7 +165,6 @@ const Auth = () => {
           platform: detectPlatform(),
           deviceId: getDeviceId(),
           deviceName,
-          location,
         })
         toast({
           title: 'Welcome back!',
