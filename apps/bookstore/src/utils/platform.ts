@@ -131,41 +131,6 @@ export const getDeviceName = (): string => {
 };
 
 /**
- * Gets the device location using IP geolocation API
- * @returns Promise<string> - location string (e.g., "Lagos, Nigeria")
- */
-export const getDeviceLocation = async (): Promise<string> => {
-    try {
-        // Use a free IP geolocation service
-        const response = await fetch('https://ipapi.co/json/', {
-            method: 'GET',
-            headers: {
-                'Accept': 'application/json',
-            },
-        });
-        
-        if (!response.ok) {
-            return 'Unknown Location';
-        }
-        
-        const data = await response.json();
-        const city = data.city || '';
-        const country = data.country_name || '';
-        
-        if (city && country) {
-            return `${city}, ${country}`;
-        } else if (country) {
-            return country;
-        }
-        
-        return 'Unknown Location';
-    } catch (error) {
-        console.error('Failed to get device location:', error);
-        return 'Unknown Location';
-    }
-};
-
-/**
  * Internal function - Detects the device name from user agent (used for deviceId generation)
  * @returns string - device name
  */
